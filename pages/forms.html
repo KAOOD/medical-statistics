@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../css/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>الاستمارات | MedMetrics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="forms" data-auth="pending">
+<div id="header-slot"></div>
+<div class="layout" id="app-shell">
+<div id="sidebar-slot"></div>
+<main class="main-content" id="main-content">
+
+  <div class="page-heading">
+    <div>
+      <h1>الاستمارات</h1>
+      <p class="muted">أدخل البيانات ثم اعرض الاستمارات ونزّلها بصيغة Excel. كل الحقول اختيارية؛ ما لا تدخله يبقى كما في الملف الأصلي.</p>
+    </div>
+    <button type="button" id="clear-inputs" class="btn btn-danger">مسح المدخلات</button>
+  </div>
+
+  <div id="status-message" class="alert hidden" role="status" aria-live="polite"></div>
+
+  <section class="panel">
+    <h2>الاستمارات الأصلية</h2>
+    <p class="muted small">تنزيل النماذج فارغة دون البيانات المدخلة.</p>
+    <div class="actions" id="original-files"></div>
+  </section>
+
+  <form id="forms-inputs" autocomplete="off">
+    <section class="panel">
+      <h2>أولاً: التاريخ</h2>
+      <div class="form-grid">
+        <label class="field">الشهر<select id="month"></select></label>
+        <label class="field">السنة<input id="year" type="text" inputmode="numeric" maxlength="4" placeholder="مثلاً 2026"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ثانياً: الدائرة والمستشفى</h2>
+      <div class="form-grid">
+        <label class="field">الدائرة<select id="department"></select></label>
+        <label class="field">المستشفى<select id="hospital"></select></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ثالثاً: الولادات</h2>
+      <h3>ولادات الشهر الجاري داخل المؤسسة المنظم لها شهادة</h3>
+      <div class="form-grid births-grid" id="registered-fields"></div>
+
+      <fieldset class="yes-no">
+        <legend>هل هنالك ولادة لم ينظم لها شهادة؟</legend>
+        <label><input type="radio" name="hasUnregistered" value="yes"> نعم</label>
+        <label><input type="radio" name="hasUnregistered" value="no"> لا</label>
+      </fieldset>
+      <div id="unregistered-section" class="hidden">
+        <label class="field count-field">كم العدد؟<input id="unregistered-count" type="text" inputmode="numeric" maxlength="3"></label>
+        <div id="unregistered-list" class="birth-list"></div>
+        <p id="birth-warning" class="alert warning hidden"></p>
+      </div>
+      <div id="birth-totals" class="table-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <h2>رابعاً: العمليات الجراحية</h2>
+      <p class="muted small">تُنقل تلقائياً من جدول العمليات إلى استمارة ط6 والاستمارة المرفقة لها.</p>
+      <div id="operations-summary"></div>
+    </section>
+
+    <div class="actions submit-row">
+      <button type="submit" class="btn btn-primary">تطبيق البيانات وعرض الاستمارات</button>
+    </div>
+  </form>
+
+  <section id="form-results" class="panel hidden" aria-label="الاستمارات الجاهزة">
+    <h2>الاستمارات الجاهزة</h2>
+    <ul id="form-downloads" class="download-list"></ul>
+    <h3>معاينة</h3>
+    <p class="muted small">الخانات المحاطة باللون الأخضر هي التي عُبئت من بياناتك.</p>
+    <div id="form-tabs" class="form-tabs" role="tablist"></div>
+    <div id="form-preview" class="form-preview" tabindex="0" role="region" aria-label="معاينة الاستمارة"></div>
+  </section>
+
+</main>
+</div>
+<div id="footer-slot"></div>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
